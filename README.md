@@ -26,6 +26,11 @@ Workflow `Test and build` chạy sau mỗi lần merge vào `main`. Nó cần ba
 Personal miễn phí), `UNITY_EMAIL`, `UNITY_PASSWORD`. Có APK trong mục *Artifacts* của lần chạy.
 Trên máy Linux có docker, `Tools/build_apk.sh` làm đúng việc đó. APK thử được ký bằng khóa debug.
 
+## APK chơi thử không cần Unity
+
+`Tools/preview-apk/build.sh` dựng một APK tạm bằng .NET cho Android, dùng cùng `Assets/Scripts/Core`, hình và âm thanh.
+Bản này chỉ để chơi thử khi chưa có giấy phép Unity, và cài song song được với bản chính.
+
 ## Cấu trúc
 
 | Đường dẫn | Nội dung |
@@ -34,6 +39,7 @@ Trên máy Linux có docker, `Tools/build_apk.sh` làm đúng việc đó. APK t
 | `Assets/Scripts/Unity` | Phần nối với Unity: vẽ, âm thanh, chạm, lưu |
 | `Assets/Editor/Builder.cs` | Cài đặt dự án và lệnh build |
 | `Tools/headless` | Chơi thử tự động và chụp hình màn hình, không cần Unity |
+| `Tools/preview-apk` | APK chơi thử không cần Unity |
 | `Tools/art` | Code vẽ mọi hình ảnh và tạo mọi âm thanh |
 
 Chỉnh cân bằng ở `Defs.cs`, chỉnh màn ở `Levels.cs`, chỉnh chữ ở `Loc.cs`.
