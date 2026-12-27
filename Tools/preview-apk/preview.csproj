@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A trial APK without Unity: the same game core, pictures and sounds behind a plain Android view. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android36.0</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <LangVersion>9.0</LangVersion>
+    <RootNamespace>DoiLacHong.Preview</RootNamespace>
+    <ApplicationId>com.gametini.doilachong.preview</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/Scripts/Core/*.cs" LinkBase="Core" />
+    <AndroidAsset Include="../../Assets/Resources/Art/*.png;../../Assets/Resources/Art/*.txt" Link="Assets/Art/%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../Assets/Resources/Audio/*.wav;../../Assets/Resources/Audio/*.ogg" Link="Assets/Audio/%(Filename)%(Extension)" />
+    <AndroidAsset Include="../../Assets/Resources/Fonts/*.ttf;../../Assets/Resources/Fonts/*.txt" Link="Assets/Fonts/%(Filename)%(Extension)" />
+    <AndroidResource Include="../../Assets/Icons/icon.png" Link="Resources/mipmap-xxhdpi/icon.png" />
+    <AndroidResource Include="../../Assets/Icons/icon_back.png" Link="Resources/drawable-nodpi/icon_back.png" />
+    <AndroidResource Include="../../Assets/Icons/icon_front.png" Link="Resources/drawable-nodpi/icon_front.png" />
+  </ItemGroup>
+</Project>
