@@ -1,0 +1,59 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Play every level without Unity
+        run: dotnet run -c Release --project Tools/headless -- test
+
+  apk:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+      UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+      UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+    steps:
+      - name: Look for the Unity license
+        id: license
+        run: |
+          if [ -n "$UNITY_LICENSE" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::No APK was built: the repository secrets UNITY_LICENSE, UNITY_EMAIL and UNITY_PASSWORD are missing. See README.md."
+          fi
+      - uses: actions/checkout@v7
+        if: steps.license.outputs.ready
+      - name: Make room for the Unity image
+        if: steps.license.outputs.ready
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+      - uses: actions/cache@v6
+        if: steps.license.outputs.ready
+        with:
+          path: Library
+          key: library-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: library-
+      - name: Build
+        if: steps.license.outputs.ready
+        run: Tools/build_apk.sh
+      - uses: actions/upload-artifact@v7
+        if: steps.license.outputs.ready
+        with:
+          name: DoiLacHong-apk
+          path: Build/Android/DoiLacHong.apk

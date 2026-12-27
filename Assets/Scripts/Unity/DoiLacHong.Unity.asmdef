@@ -1,0 +1,7 @@
+{
+    "name": "DoiLacHong.Unity",
+    "rootNamespace": "DoiLacHong.UnityApp",
+    "references": ["DoiLacHong.Core"],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

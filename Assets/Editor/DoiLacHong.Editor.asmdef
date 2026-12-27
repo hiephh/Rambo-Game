@@ -1,0 +1,7 @@
+{
+    "name": "DoiLacHong.Editor",
+    "rootNamespace": "DoiLacHong.EditorTools",
+    "references": [],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

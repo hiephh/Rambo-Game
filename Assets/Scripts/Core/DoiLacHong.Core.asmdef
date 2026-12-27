@@ -1,0 +1,7 @@
+{
+    "name": "DoiLacHong.Core",
+    "rootNamespace": "DoiLacHong.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
